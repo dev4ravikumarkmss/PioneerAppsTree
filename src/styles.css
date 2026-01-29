@@ -1,0 +1,86 @@
+:root{
+  --brand:#03a9f4;
+  --brand-2:#7dd3fc;
+  --muted:#94a3b8;
+  --card-radius:1.5rem;
+  --card-elevation: 0 10px 30px rgba(2,6,23,0.08), 0 4px 10px rgba(2,6,23,0.04);
+  --card-elevation-strong: 0 22px 60px rgba(2,6,23,0.12), 0 8px 26px rgba(2,6,23,0.06);
+}
+
+/* Smooth typography */
+html,body{ -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale; }
+
+/* Reveal animation used for subtle entrance */
+.reveal{ opacity:0; transform:translateY(8px); transition:all 520ms cubic-bezier(.2,.9,.3,1); }
+.reveal.active{ opacity:1; transform:none; }
+
+/* Gradient text utility */
+.text-gradient{ background:linear-gradient(90deg,var(--brand),var(--brand-2)); -webkit-background-clip:text; background-clip:text; color:transparent; }
+
+/* Unified card style for a professional elevated look */
+.card-pro{ border-radius:var(--card-radius); box-shadow:var(--card-elevation); background:white; transition:transform 320ms cubic-bezier(.2,.9,.3,1), box-shadow 320ms ease, background 320ms ease; position:relative; overflow:hidden; }
+.card-pro:hover{ transform:translateY(-10px); box-shadow:var(--card-elevation-strong); }
+
+/* subtle inner highlight and edge stroke to make cards feel premium */
+.card-pro:after{ content:""; position:absolute; inset:0; pointer-events:none; border-radius:inherit; box-shadow:inset 0 1px 0 rgba(255,255,255,0.6); mix-blend-mode:overlay; }
+.card-pro .card-accent{ position:absolute; inset:0; background:linear-gradient(120deg, rgba(3,169,244,0.02), rgba(125,211,252,0.02)); opacity:0; transition:opacity 320ms ease; pointer-events:none; }
+.card-pro:hover .card-accent{ opacity:1; }
+
+/* Per-badge accent colors (soft glows under card) */
+.app-badge[data-badge="HRMS"]{ --accent: rgba(3,169,244,0.18); }
+.app-badge[data-badge="Learning"]{ --accent: rgba(124,58,237,0.16); }
+.app-badge[data-badge="Collab"]{ --accent: rgba(16,185,129,0.14); }
+.app-badge[data-badge="CRM"]{ --accent: rgba(249,115,22,0.14); }
+
+/* soft colored glow underneath each card to feel 'pro' */
+.card-pro::before{ content:""; position:absolute; left:50%; top:100%; transform:translateX(-50%) translateY(-30%); width:60%; height:28%; background:radial-gradient(closest-side, var(--accent, rgba(3,169,244,0.12)), transparent); filter:blur(28px); opacity:0.9; transition:opacity 320ms ease, transform 320ms ease; z-index:0; pointer-events:none; border-radius:50%; }
+.card-pro:hover::before{ transform:translateX(-50%) translateY(-40%) scale(1.06); opacity:1; }
+
+/* ensure content sits above glow */
+.card-pro > *{ position:relative; z-index:2; }
+
+/* Icon container inside cards */
+.card-pro .icon-wrap{ width:48px; height:48px; border-radius:12px; display:inline-flex; align-items:center; justify-content:center; }
+
+/* Buttons */
+.btn-primary{ box-shadow: 0 10px 30px rgba(3,169,244,0.18); }
+.btn-secondary{ box-shadow: 0 8px 20px rgba(15,23,42,0.04); }
+
+/* Inputs and textarea */
+.input-pro{ border-radius:18px; box-shadow: 0 6px 18px rgba(2,6,23,0.04); transition:box-shadow 200ms ease, border-color 200ms ease; }
+.input-pro:focus{ box-shadow: 0 14px 40px rgba(3,169,244,0.12); }
+
+/* Small badges */
+.badge-pro{ background:var(--brand); color:white; font-weight:800; font-size:10px; padding:6px 10px; border-radius:999px; box-shadow:0 6px 18px rgba(3,169,244,0.12); }
+
+/* Social icon hover */
+.icon-pro{ transition: transform 200ms ease, background 200ms ease, color 200ms ease; }
+.icon-pro:hover{ transform:translateY(-4px) scale(1.03); color:var(--brand); background:rgba(3,169,244,0.06); }
+
+/* Small utility */
+.glass-bg{ background:linear-gradient(180deg, rgba(255,255,255,0.6), rgba(255,255,255,0.45)); backdrop-filter:blur(8px); }
+
+/* App badge specific */
+.app-badge{ width:100%; max-width:none; min-height:320px; display:flex; flex-direction:column; align-items:center; justify-content:flex-start; padding:18px; position:relative; }
+
+/* background icon / logo placed bottom-right — hidden by default, shown on hover as a blurred black silhouette */
+.app-bg-icon{ position:absolute; right:12px; bottom:12px; width:180px; height:180px; opacity:0; transform:translateY(6px) scale(0.98); transition:opacity 320ms ease, transform 320ms cubic-bezier(.2,.9,.3,1), filter 320ms ease; pointer-events:none; display:block; z-index:0; }
+.app-bg-icon img{ width:100%; height:100%; object-fit:contain; display:block; filter: blur(6px) drop-shadow(0 30px 60px rgba(0,0,0,0.45)); }
+.app-bg-icon svg{ margin-top:60%; padding-left: 40%;height:50%; display:block; stroke:rgba(116, 214, 244, 0.95); filter: blur(0px) drop-shadow(0 30px 60px rgba(0,0,0,0.45)); }
+.group:hover .app-bg-icon{ opacity:0.22; transform:translateY(-6px) scale(1.05); }
+
+/* Ensure icon container stays on top and allow shadows to overflow */
+.icon-wrap{ z-index:12; overflow:visible; }
+
+/* Main icon visual — subtle perimeter shadow and smooth transition */
+.icon-wrap > svg{ filter:drop-shadow(0 6px 18px rgba(3,169,244,0.08)); transition:filter 220ms ease, transform 220ms cubic-bezier(.2,.9,.3,1); }
+
+/* On card hover apply a stronger, darker shadow to the icon to simulate a black cast */
+.app-badge:hover .icon-wrap > svg{ filter:drop-shadow(8px 14px 22px rgba(0,0,0,0.5)); transform:translateY(-4px) scale(1.06); }
+
+/* Slightly stronger shadow for HRMS image backgrounds */
+.app-badge[data-badge="HRMS"]:hover .app-bg-icon img{ filter: blur(8px) drop-shadow(0 60px 120px rgba(0,0,0,0.35)); }
+
+/* tighter, more professional description */
+.app-badge p{ font-weight:600; }
+
